@@ -7,6 +7,7 @@ import { productCode } from "@/lib/codes";
 import { money, salePrice } from "@/lib/money";
 import { deliveryFor } from "@/lib/delivery";
 import AddToCart from "@/components/AddToCart";
+import { currentArtist } from "@/lib/auth";
 import { getVariants, parseOptions } from "@/lib/variants";
 
 type Props = {
@@ -25,6 +26,7 @@ export default async function ItemPage({ params, searchParams }: Props) {
   if (!p || p.hidden) notFound();
 
   const artist = db.select().from(artists).where(eq(artists.id, p.artistId)).get()!;
+  if (!artist.approved && (await currentArtist())?.id !== artist.id) notFound();
   const pics = db.select().from(photos).where(eq(photos.productId, p.id)).orderBy(asc(photos.id)).all();
   const vars = getVariants(p.id);
   const stock = vars.reduce((n, v) => n + v.stock, 0);

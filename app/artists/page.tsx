@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { asc } from "drizzle-orm";
+import { asc, eq } from "drizzle-orm";
 import { db, artists } from "@/db";
 
 export const dynamic = "force-dynamic";
 
 export default function Artists() {
-  const all = db.select().from(artists).orderBy(asc(artists.name)).all();
+  const all = db.select().from(artists).where(eq(artists.approved, true)).orderBy(asc(artists.name)).all();
 
   // group by first letter. numbers and symbols go under #
   const groups: Record<string, typeof all> = {};
@@ -18,7 +18,7 @@ export default function Artists() {
   return (
     <>
       <h2>All artists</h2>
-      {all.length === 0 && <p>Nobody yet.</p>}
+      {all.length === 0 && <p>No artists yet.</p>}
 
       <div className="az">
         {letters.map((l) =>

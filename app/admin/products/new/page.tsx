@@ -30,7 +30,7 @@ export default async function NewProduct({ searchParams }: Props) {
                 <b>
                   <Link href="/admin/products/new?kind=other">Something else &raquo;</Link>
                 </b>
-                <div className="small">CDs, vinyl, prints, hats, stickers...</div>
+                <div className="small">CDs, vinyl, prints, hats, stickers and so on.</div>
               </td>
             </tr>
           </tbody>

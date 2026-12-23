@@ -4,11 +4,14 @@ import { db, artists, products } from "@/db";
 import { coverPhotos } from "@/lib/products";
 import { stockTotals, priceRanges } from "@/lib/variants";
 import ItemRow from "@/components/ItemRow";
+import { currentArtist } from "@/lib/auth";
 
 export default async function ArtistPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const artist = db.select().from(artists).where(eq(artists.slug, slug)).get();
   if (!artist) notFound();
+  const me = await currentArtist();
+  if (!artist.approved && me?.id !== artist.id) notFound();
 
   const items = db
     .select()
@@ -36,7 +39,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
       )}
 
       <h3>For sale</h3>
-      {items.length === 0 && <p>Nothing for sale right now.</p>}
+      {items.length === 0 && <p>No items yet.</p>}
       {items.map((p) => (
         <ItemRow key={p.id} p={p} photo={pics[p.id]} code={artist.code} stock={stock[p.id] || 0} range={prices[p.id]} />
       ))}

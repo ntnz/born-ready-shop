@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# pull the latest code and restart the shop with it
+set -euo pipefail
+cd "$HOME/born-ready-shop"
+git pull --ff-only
+systemctl --user restart shop-build.service
+systemctl --user restart shop.service
+echo "updated to $(git log --oneline -1)"

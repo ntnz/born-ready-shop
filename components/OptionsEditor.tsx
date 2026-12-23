@@ -204,7 +204,8 @@ export default function OptionsEditor(props: Props) {
                   checked={diffPrices}
                   onChange={(e) => setDiffPrices(e.target.checked)}
                 />{" "}
-                some of these cost different (eg bigger sizes cost more). leave a price blank to use the normal price
+                Some of these cost different amounts (eg bigger sizes cost more). Leave a price blank to use the normal
+                price.
               </label>
             </>
           )}

@@ -63,8 +63,8 @@ export default async function Profile({
                 />
                 <span className="small">
                   {" "}
-                  your stuff gets numbered like <span className="catno">{productCode(artist.code, 1)}</span>,{" "}
-                  <span className="catno">{productCode(artist.code, 2)}</span>...
+                  (your stuff gets numbered <span className="catno">{productCode(artist.code, 1)}</span>,{" "}
+                  <span className="catno">{productCode(artist.code, 2)}</span> and so on)
                 </span>
               </td>
             </tr>
@@ -80,7 +80,7 @@ export default async function Profile({
                     />
                     <br />
                     <label>
-                      <input type="checkbox" name="removelogo" /> remove it
+                      <input type="checkbox" name="removelogo" /> Remove it
                     </label>
                   </div>
                 )}
@@ -105,7 +105,7 @@ export default async function Profile({
                   size={24}
                   placeholder="yourhandle"
                 />
-                <span className="small"> optional, shows on your page</span>
+                <span className="small"> (optional, shows on your page)</span>
               </td>
             </tr>
             <tr>

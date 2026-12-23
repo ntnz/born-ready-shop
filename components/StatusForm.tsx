@@ -40,7 +40,7 @@ export default function StatusForm({ id, status, pickup }: Props) {
           {" "}
           <input type="submit" value="Update" />
           {picked === "cancelled" && status !== "cancelled" && (
-            <span className="small"> cancelling puts the stock back</span>
+            <span className="small"> (cancelling puts the stock back)</span>
           )}
         </>
       )}

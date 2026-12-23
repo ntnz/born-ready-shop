@@ -46,6 +46,18 @@ export async function currentArtist() {
   return row.artist;
 }
 
+// whoever's email is ADMIN_EMAIL gets to approve new signups
+export function isAdmin(artist: { email: string } | null) {
+  const admin = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
+  return !!admin && artist?.email === admin;
+}
+
+export async function requireAdmin() {
+  const artist = await currentArtist();
+  if (!isAdmin(artist)) redirect("/admin");
+  return artist!;
+}
+
 // for admin pages - bounce to login if not logged in
 export async function requireArtist() {
   const artist = await currentArtist();

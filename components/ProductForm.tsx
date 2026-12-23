@@ -70,7 +70,7 @@ export default function ProductForm({ p, pics = [], vars = [], kind = "other", a
                 {artist.offerPost && (
                   <div>
                     <label>
-                      <input type="checkbox" name="canPost" defaultChecked={p?.canPost ?? true} /> can be posted
+                      <input type="checkbox" name="canPost" defaultChecked={p?.canPost ?? true} /> Can be posted
                     </label>{" "}
                     &middot; postage ${" "}
                     <input
@@ -86,7 +86,7 @@ export default function ProductForm({ p, pics = [], vars = [], kind = "other", a
                 {artist.offerPickup && (
                   <div style={{ marginTop: 4 }}>
                     <label>
-                      <input type="checkbox" name="canPickup" defaultChecked={p?.canPickup ?? true} /> can be picked up
+                      <input type="checkbox" name="canPickup" defaultChecked={p?.canPickup ?? true} /> Can be picked up
                     </label>
                     {artist.pickupInfo && <span className="small"> ({artist.pickupInfo})</span>}
                   </div>
@@ -99,7 +99,7 @@ export default function ProductForm({ p, pics = [], vars = [], kind = "other", a
             <td className="label">Hidden:</td>
             <td>
               <label>
-                <input type="checkbox" name="hidden" defaultChecked={p?.hidden} /> don&apos;t show this in the shop
+                <input type="checkbox" name="hidden" defaultChecked={p?.hidden} /> Don&apos;t show this in the shop
               </label>
             </td>
           </tr>
@@ -117,7 +117,7 @@ export default function ProductForm({ p, pics = [], vars = [], kind = "other", a
                       alt=""
                     />
                     <br />
-                    <input type="checkbox" name="delphoto" value={ph.id} /> delete
+                    <input type="checkbox" name="delphoto" value={ph.id} /> Delete
                   </label>
                 ))}
               </td>
@@ -127,7 +127,7 @@ export default function ProductForm({ p, pics = [], vars = [], kind = "other", a
             <td className="label">Add photos:</td>
             <td>
               <input type="file" name="photos" accept="image/*" multiple />
-              <div className="small">jpg, png, gif or webp. 5mb max each. first one is the main pic.</div>
+              <div className="small">JPG, PNG, GIF or WebP, up to 5MB each. The first one is the main pic.</div>
             </td>
           </tr>
           <tr>

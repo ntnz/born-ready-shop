@@ -22,6 +22,8 @@ export async function addToCart(form: FormData) {
     .where(eq(variants.id, id))
     .get();
   if (!row || row.p.hidden) redirect("/");
+  const seller = db.select({ approved: artists.approved }).from(artists).where(eq(artists.id, row.p.artistId)).get();
+  if (!seller?.approved) redirect("/");
 
   const back = `/item/${row.p.id}?err=`;
 
@@ -97,6 +99,7 @@ export async function checkout(form: FormData) {
     .all();
   const delivery: Record<number, { how: "post" | "pickup"; postage: number }> = {};
   for (const b of artistRows) {
+    if (!b.approved) fail(`${b.name} isn't taking orders yet, sorry. Take their stuff out of your cart to carry on.`);
     const opts = deliveryFor(
       b,
       byArtist[b.id].map((r) => r.p),

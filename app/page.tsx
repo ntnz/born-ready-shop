@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { db, products, artists } from "@/db";
 import { coverPhotos } from "@/lib/products";
 import { stockTotals, priceRanges } from "@/lib/variants";
@@ -12,7 +12,7 @@ export default function Home() {
     .select({ p: products, artist: { name: artists.name, slug: artists.slug, code: artists.code } })
     .from(products)
     .innerJoin(artists, eq(products.artistId, artists.id))
-    .where(eq(products.hidden, false))
+    .where(and(eq(products.hidden, false), eq(artists.approved, true)))
     .orderBy(desc(products.id))
     .limit(16)
     .all();
@@ -30,7 +30,7 @@ export default function Home() {
       </div>
 
       <h2>Just added</h2>
-      {latest.length === 0 && <p>Nothing here yet...</p>}
+      {latest.length === 0 && <p>No items yet.</p>}
       {latest.map(({ p, artist }) => (
         <ItemRow
           key={p.id}

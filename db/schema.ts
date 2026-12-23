@@ -11,6 +11,8 @@ export const artists = sqliteTable("artists", {
   email: text("email").notNull().unique(),
   passwordHash: text("password_hash").notNull(),
   instagram: text("instagram").notNull().default(""), // just the handle, no @
+  // new signups stay out of the shop until the admin ok's them
+  approved: integer("approved", { mode: "boolean" }).notNull().default(false),
   bio: text("bio").default(""),
   logo: text("logo").notNull().default(""), // filename in the uploads folder
   // delivery options. postage is a flat amount per order, in cents

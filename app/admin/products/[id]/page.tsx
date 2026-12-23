@@ -41,7 +41,7 @@ export default async function EditProduct({ params, searchParams }: Props) {
       <form action={deleteProduct}>
         <input type="hidden" name="id" value={p.id} />
         <label>
-          <input type="checkbox" name="sure" /> yes, really delete this
+          <input type="checkbox" name="sure" /> Yes, really delete this
         </label>{" "}
         <input type="submit" value="Delete item" />
         <div className="small">Can&apos;t be undone. Old orders for it will still show up.</div>

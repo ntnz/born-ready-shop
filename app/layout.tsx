@@ -31,6 +31,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
   const allArtists = db
     .select({ name: artists.name, slug: artists.slug, shout: artists.shout })
     .from(artists)
+    .where(eq(artists.approved, true))
     .orderBy(asc(artists.name))
     .all();
   const shouts = allArtists.filter((b) => b.shout);
@@ -93,7 +94,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
                       &middot; {money(total)}
                     </>
                   ) : (
-                    "nothing yet"
+                    "Your cart is empty."
                   )}
                 </div>
               </div>
@@ -109,7 +110,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
                     ))}
                   </ul>
                   {allArtists.length > 25 && <Link href="/artists">all {allArtists.length}...</Link>}
-                  {!allArtists.length && "none yet!"}
+                  {!allArtists.length && "No artists yet."}
                 </div>
               </div>
 

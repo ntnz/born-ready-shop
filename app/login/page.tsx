@@ -7,7 +7,8 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
   return (
     <>
       <h2>Artist login</h2>
-      {err && <div className="err">Wrong email or password.</div>}
+      {err === "slow" && <div className="err">Too many tries. Have a break and try again in 15 minutes.</div>}
+      {err && err !== "slow" && <div className="err">Wrong email or password.</div>}
 
       <form action={login}>
         <table className="form">

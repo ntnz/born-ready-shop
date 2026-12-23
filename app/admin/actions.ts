@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { db, artists, products, variants, photos, orders, orderItems } from "@/db";
-import { requireArtist } from "@/lib/auth";
+import { requireArtist, requireAdmin } from "@/lib/auth";
 import { toCents, money } from "@/lib/money";
 import { saveImage, deleteImage } from "@/lib/uploads";
 import { sendMail } from "@/lib/mail";
@@ -304,4 +304,26 @@ export async function setOrderStatus(form: FormData) {
   // the "my stuff [2]" count lives in the layout, which doesn't redraw on its own
   revalidatePath("/", "layout");
   redirect(`/admin/orders/${id}${note}`);
+}
+
+// admin: let an artist into the shop (or take them back out)
+export async function setApproved(form: FormData) {
+  await requireAdmin();
+  const id = Number(form.get("id"));
+  const approved = form.get("approved") === "on";
+  const a = db.select().from(artists).where(eq(artists.id, id)).get();
+  if (!a) redirect("/admin/artists");
+
+  db.update(artists).set({ approved }).where(eq(artists.id, id)).run();
+
+  if (approved && !a.approved) {
+    const site = process.env.SITE_URL || "http://localhost:3000";
+    await sendMail(
+      a.email,
+      "You're in the Born Ready Shop!",
+      `Hi ${a.name},\n\nYou've been approved, so your page and stuff are now in the shop:\n${site}/artists/${a.slug}\n\nCheers,\nBorn Ready Shop`,
+    );
+  }
+  revalidatePath("/", "layout");
+  redirect("/admin/artists");
 }

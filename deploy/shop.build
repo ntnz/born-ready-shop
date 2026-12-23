@@ -1,0 +1,5 @@
+[Build]
+ImageTag=localhost/born-ready-shop:latest
+File=%h/born-ready-shop/Containerfile
+SetWorkingDirectory=%h/born-ready-shop
+Pull=newer
