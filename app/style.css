@@ -688,6 +688,7 @@ button:active {
   padding: 1px 4px;
   border: 1px solid #000;
   color: #fff;
+  text-shadow: none; /* don't pick up the h2's shadow */
   vertical-align: middle;
 }
 .badge-new {
