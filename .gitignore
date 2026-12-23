@@ -1,0 +1,12 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# local data - db and uploaded photos live here
+data/
+
+.env
+.env.local
+
+.DS_Store

@@ -1,0 +1,44 @@
+import { signup } from "@/app/login/actions";
+
+export default async function Signup({ searchParams }: { searchParams: Promise<{ err?: string }> }) {
+  const { err } = await searchParams;
+
+  return (
+    <>
+      <h2>Sign up</h2>
+      <p>Make an account, put your stuff up, and we&apos;ll email you when someone orders.</p>
+      {err && <div className="err">{err}</div>}
+
+      <form action={signup}>
+        <table className="form">
+          <tbody>
+            <tr>
+              <td className="label">Name:</td>
+              <td>
+                <input type="text" name="name" size={30} required />
+              </td>
+            </tr>
+            <tr>
+              <td className="label">Email:</td>
+              <td>
+                <input type="email" name="email" size={30} required />
+              </td>
+            </tr>
+            <tr>
+              <td className="label">Password:</td>
+              <td>
+                <input type="password" name="password" size={30} required minLength={8} />
+              </td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>
+                <input type="submit" value="Sign up" />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </form>
+    </>
+  );
+}
