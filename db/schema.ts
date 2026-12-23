@@ -37,6 +37,24 @@ export const sessions = sqliteTable("sessions", {
   expiresAt: integer("expires_at").notNull(),
 });
 
+// people who run the shop - approving artists and whatever else comes up.
+// not artists, they don't sell anything. added with scripts/add-admin.mjs
+export const admins = sqliteTable("admins", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  email: text("email").notNull().unique(),
+  name: text("name").notNull(),
+  passwordHash: text("password_hash").notNull(),
+  createdAt: integer("created_at").notNull().default(now),
+});
+
+export const adminSessions = sqliteTable("admin_sessions", {
+  id: text("id").primaryKey(),
+  adminId: integer("admin_id")
+    .notNull()
+    .references(() => admins.id),
+  expiresAt: integer("expires_at").notNull(),
+});
+
 export const products = sqliteTable("products", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   artistId: integer("artist_id")
@@ -116,3 +134,4 @@ export type Artist = typeof artists.$inferSelect;
 export type Product = typeof products.$inferSelect;
 export type Variant = typeof variants.$inferSelect;
 export type Order = typeof orders.$inferSelect;
+export type Admin = typeof admins.$inferSelect;

@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { desc, eq, sql } from "drizzle-orm";
-import { db, artists, products, orders } from "@/db";
-import { requireArtist, isAdmin } from "@/lib/auth";
+import { desc, eq } from "drizzle-orm";
+import { db, products, orders } from "@/db";
+import { requireArtist } from "@/lib/auth";
 import { money, salePrice } from "@/lib/money";
 import { stockTotals, priceRanges } from "@/lib/variants";
 import { productCode } from "@/lib/codes";
@@ -9,13 +9,6 @@ import StatusBadge from "@/components/StatusBadge";
 
 export default async function Admin({ searchParams }: { searchParams: Promise<{ deleted?: string }> }) {
   const artist = await requireArtist();
-  const waiting = isAdmin(artist)
-    ? db
-        .select({ n: sql<number>`count(*)` })
-        .from(artists)
-        .where(eq(artists.approved, false))
-        .get()!.n
-    : 0;
   const { deleted } = await searchParams;
   const items = db.select().from(products).where(eq(products.artistId, artist.id)).orderBy(desc(products.id)).all();
   const stock = stockTotals(items.map((p) => p.id));
@@ -29,13 +22,6 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
         <Link href="/admin/products/new">+ Add new item</Link> |{" "}
         <Link href="/admin/profile">Edit your info &amp; payment details</Link> |{" "}
         <Link href={`/artists/${artist.slug}`}>View your page</Link>
-        {isAdmin(artist) && (
-          <>
-            {" "}
-            | <Link href="/admin/artists">Approve artists</Link>
-            {waiting > 0 && <span className="count">{waiting}</span>}
-          </>
-        )}
       </p>
       {!artist.approved && (
         <div className="box">

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requireArtist } from "@/lib/auth";
-import { saveProfile } from "../actions";
+import { saveProfile, deleteAccount } from "../actions";
 import { productCode } from "@/lib/codes";
 import { asc, eq } from "drizzle-orm";
 import { db, products } from "@/db";
@@ -10,10 +10,10 @@ import PaymentInfoField from "@/components/PaymentInfoField";
 export default async function Profile({
   searchParams,
 }: {
-  searchParams: Promise<{ saved?: string; welcome?: string; err?: string }>;
+  searchParams: Promise<{ saved?: string; welcome?: string; err?: string; delerr?: string }>;
 }) {
   const artist = await requireArtist();
-  const { saved, welcome, err } = await searchParams;
+  const { saved, welcome, err, delerr } = await searchParams;
 
   // one of their own items for the email preview, or a made up one if they haven't got any yet
   const first = db.select().from(products).where(eq(products.artistId, artist.id)).orderBy(asc(products.id)).get();
@@ -169,6 +169,16 @@ export default async function Profile({
       <p className="small">
         Your page: <Link href={`/artists/${artist.slug}`}>/artists/{artist.slug}</Link>
       </p>
+
+      <h3>Delete your account</h3>
+      {delerr && <div className="err">{delerr}</div>}
+      <form action={deleteAccount}>
+        <label>
+          <input type="checkbox" name="sure" /> Yes, really delete my account
+        </label>{" "}
+        <input type="submit" value="Delete account" />
+        <div className="small">Gets rid of your page, your stuff and your old orders. Can&apos;t be undone.</div>
+      </form>
     </>
   );
 }

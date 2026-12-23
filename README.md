@@ -16,4 +16,8 @@ Little merch store for bands, photographers, whoever. Artists sign up, put their
 
 The db and photos go in `./data` by default (see .env).
 
-After changing `db/schema.ts` run `npm run db:push` again.
+After changing `db/schema.ts` run `npm run db:generate` (and `npm run db:push` for your local db).
+
+To add an admin (or change an admin's password):
+
+    node scripts/add-admin.mjs

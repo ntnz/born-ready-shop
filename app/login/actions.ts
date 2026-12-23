@@ -3,8 +3,9 @@
 import { redirect } from "next/navigation";
 import { eq } from "drizzle-orm";
 import bcrypt from "bcryptjs";
-import { db, artists } from "@/db";
-import { startSession, isAdmin } from "@/lib/auth";
+import { db, artists, admins } from "@/db";
+import { startSession } from "@/lib/auth";
+import { startAdminSession, adminEmails } from "@/lib/admin";
 import { sendMail } from "@/lib/mail";
 import { tooMany, hit, clientIp } from "@/lib/ratelimit";
 import { freeCode } from "@/lib/codes";
@@ -29,7 +30,12 @@ export async function signup(form: FormData) {
   if (tooMany("signup:" + ip, 5, 60)) fail("Too many signups from here, try again later.");
   if (!name || !email.includes("@")) fail("Need a name and an email.");
   if (password.length < 8) fail("Password needs to be at least 8 characters.");
-  if (db.select().from(artists).where(eq(artists.email, email)).get()) fail("That email already has an account.");
+  const taken =
+    db.select().from(artists).where(eq(artists.email, email)).get() ||
+    db.select().from(admins).where(eq(admins.email, email)).get();
+  if (taken) {
+    fail("That email already has an account.");
+  }
 
   // make sure the slug is free, tack a number on if not
   let slug = slugify(name) || "artist";
@@ -45,18 +51,17 @@ export async function signup(form: FormData) {
       slug,
       code: freeCode(name),
       passwordHash: await bcrypt.hash(password, 10),
-      approved: isAdmin({ email }),
     })
     .returning()
     .get();
 
-  // let the admin know there's someone to approve
-  if (!artist.approved && process.env.ADMIN_EMAIL) {
-    const site = process.env.SITE_URL || "http://localhost:3000";
+  // let the admins know there's someone to approve
+  const site = process.env.SITE_URL || "http://localhost:3000";
+  for (const to of adminEmails()) {
     await sendMail(
-      process.env.ADMIN_EMAIL,
+      to,
       `New artist signup: ${name}`,
-      `${name} (${email}) just signed up.\n\nHave a look and approve them here:\n${site}/admin/artists`,
+      `${name} (${email}) just signed up.\n\nHave a look and approve them here:\n${site}/manage`,
     );
   }
 
@@ -75,13 +80,21 @@ export async function login(form: FormData) {
   const ip = await clientIp();
   if (tooMany("login:" + email, 10, 15) || tooMany("login-ip:" + ip, 30, 15)) redirect("/login?err=slow");
 
-  const artist = db.select().from(artists).where(eq(artists.email, email)).get();
-  if (!artist || !(await bcrypt.compare(password, artist.passwordHash))) {
+  // admins and artists both log in here
+  const admin = db.select().from(admins).where(eq(admins.email, email)).get();
+  const artist = admin ? null : db.select().from(artists).where(eq(artists.email, email)).get();
+  const hash = admin?.passwordHash || artist?.passwordHash;
+  if (!hash || !(await bcrypt.compare(password, hash))) {
     hit("login:" + email);
     hit("login-ip:" + ip);
     redirect("/login?err=1");
   }
 
-  await startSession(artist.id);
+  if (admin) {
+    await startAdminSession(admin.id);
+    redirect("/manage");
+  }
+
+  await startSession(artist!.id);
   redirect("/admin");
 }

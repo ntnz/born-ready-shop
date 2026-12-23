@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { desc } from "drizzle-orm";
 import { db, artists } from "@/db";
-import { requireAdmin } from "@/lib/auth";
-import { setApproved, rejectArtist } from "../actions";
+import { requireAdmin } from "@/lib/admin";
+import { setApproved, rejectArtist } from "./actions";
 
 // admin only - approve new signups before they show up in the shop
-export default async function ArtistsAdmin({ searchParams }: { searchParams: Promise<{ removed?: string }> }) {
+export default async function Manage({ searchParams }: { searchParams: Promise<{ removed?: string }> }) {
   await requireAdmin();
   const { removed } = await searchParams;
   const all = db.select().from(artists).orderBy(desc(artists.id)).all();
@@ -55,10 +55,7 @@ export default async function ArtistsAdmin({ searchParams }: { searchParams: Pro
 
   return (
     <>
-      <p className="small">
-        <Link href="/admin">&laquo; back</Link>
-      </p>
-      <h2>Artists</h2>
+      <h2>Manage artists</h2>
       {removed && <div className="ok">Removed &quot;{removed}&quot;.</div>}
       <h3>Waiting for approval</h3>
       <p className="small">

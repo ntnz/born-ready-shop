@@ -3,6 +3,7 @@ import Link from "next/link";
 import { and, asc, eq, notInArray, sql } from "drizzle-orm";
 import { db, artists, orders } from "@/db";
 import { currentArtist } from "@/lib/auth";
+import { currentAdmin } from "@/lib/admin";
 import { cartRows } from "@/lib/cart";
 import { money, salePrice } from "@/lib/money";
 
@@ -11,17 +12,24 @@ export const metadata = {
 };
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
-  const artist = await currentArtist();
-  // orders that aren't finished yet, shown as "my stuff [2]"
-  const todo = artist
+  const admin = await currentAdmin();
+  const artist = admin ? null : await currentArtist();
+  // orders that aren't finished yet, shown as "my stuff [2]". for the admin it's people waiting for approval
+  const todo = admin
     ? db
         .select({ n: sql<number>`count(*)` })
-        .from(orders)
-        .where(and(eq(orders.artistId, artist.id), notInArray(orders.status, ["done", "cancelled"])))
+        .from(artists)
+        .where(eq(artists.approved, false))
         .get()!.n
-    : 0;
+    : artist
+      ? db
+          .select({ n: sql<number>`count(*)` })
+          .from(orders)
+          .where(and(eq(orders.artistId, artist.id), notInArray(orders.status, ["done", "cancelled"])))
+          .get()!.n
+      : 0;
   const newBadge = todo > 0 && (
-    <span className="count" title={`${todo} open order${todo > 1 ? "s" : ""}`}>
+    <span className="count" title={admin ? `${todo} waiting` : `${todo} open order${todo > 1 ? "s" : ""}`}>
       {todo}
     </span>
   );
@@ -64,7 +72,12 @@ export default async function Layout({ children }: { children: React.ReactNode }
           )}
           <div id="nav">
             <span className="right">
-              {artist ? (
+              {admin ? (
+                <>
+                  logged in as <b>{admin.name}</b> | <Link href="/manage">manage</Link>
+                  {newBadge} | <a href="/logout">log out</a>
+                </>
+              ) : artist ? (
                 <>
                   logged in as <b>{artist.name}</b> | <Link href="/admin">my stuff</Link>
                   {newBadge} | <a href="/logout">log out</a>
@@ -117,7 +130,12 @@ export default async function Layout({ children }: { children: React.ReactNode }
               <div className="sbox">
                 <b className="t">Make stuff?</b>
                 <div>
-                  {artist ? (
+                  {admin ? (
+                    <>
+                      <Link href="/manage">Approve artists</Link>
+                      {newBadge}
+                    </>
+                  ) : artist ? (
                     <>
                       <Link href="/admin">Go to your stuff</Link>
                       {newBadge}
