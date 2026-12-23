@@ -27,7 +27,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
     <>
       {deleted && <div className="ok">Your account has been deleted.</div>}
       <div className="box">
-        <b>Welcome!</b> The Born Ready Shop is a place for artists to sell their merch and stuff.{" "}
+        <b>Welcome!</b> The Better Yet Shop is a place for artists to sell their merch and stuff.{" "}
         <Link href="/help">More about how it works</Link>. Happy shopping!
       </div>
 

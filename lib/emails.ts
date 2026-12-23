@@ -38,6 +38,6 @@ ${pickupBit}
 If you're paying by bank transfer, put #${e.orderId} as the reference.
 
 Cheers,
-Born Ready Shop`,
+Better Yet Shop`,
   };
 }

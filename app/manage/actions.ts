@@ -22,8 +22,8 @@ export async function setApproved(form: FormData) {
     const site = process.env.SITE_URL || "http://localhost:3000";
     await sendMail(
       a.email,
-      "You're in the Born Ready Shop!",
-      `Hi ${a.name},\n\nYou've been approved, so your page and stuff are now in the shop:\n${site}/artists/${a.slug}\n\nCheers,\nBorn Ready Shop`,
+      "You're in the Better Yet Shop!",
+      `Hi ${a.name},\n\nYou've been approved, so your page and stuff are now in the shop:\n${site}/artists/${a.slug}\n\nCheers,\nBetter Yet Shop`,
     );
   }
   revalidatePath("/", "layout");

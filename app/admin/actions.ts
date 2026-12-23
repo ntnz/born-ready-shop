@@ -295,7 +295,7 @@ export async function setOrderStatus(form: FormData) {
         .map((i) => `  ${i.qty} x ${itemName(i.name, i.variant)}`)
         .join(
           "\n",
-        )}\n\nTotal: ${money(o.total)}\n${message ? `\nMessage from ${artist.name}:\n${message}\n` : ""}\nCheers,\nBorn Ready Shop`,
+        )}\n\nTotal: ${money(o.total)}\n${message ? `\nMessage from ${artist.name}:\n${message}\n` : ""}\nCheers,\nBetter Yet Shop`,
       { name: artist.name, address: artist.email },
     );
   }

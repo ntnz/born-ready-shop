@@ -1,7 +1,7 @@
 # goes in ~/.config/containers/systemd/
 # runs in the forum pod so the forum's cloudflare tunnel can reach it on localhost:3000
 [Unit]
-Description=Born Ready Shop
+Description=Better Yet Shop
 After=forum-tunnel.service
 
 [Container]

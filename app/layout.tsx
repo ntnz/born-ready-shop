@@ -8,7 +8,7 @@ import { cartRows } from "@/lib/cart";
 import { money, salePrice } from "@/lib/money";
 
 export const metadata = {
-  title: "Born Ready Shop",
+  title: "Better Yet Shop",
 };
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
@@ -53,7 +53,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
           <div id="header">
             <h1>
               <Link href="/">
-                <img src="/logo.svg" alt="Born Ready" />
+                <img src="/better-yet.svg" alt="Better Yet" />
                 <span className="sticker">Shop</span>
               </Link>
             </h1>
@@ -153,7 +153,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
           </div>
 
           <div id="footer">
-            Born Ready Shop &middot; Born Ready &copy; {new Date().getFullYear()}
+            Better Yet Shop &middot; Born Ready &copy; {new Date().getFullYear()}
             <br />
             Hosted at Nathan&apos;s house
           </div>

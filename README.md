@@ -1,4 +1,4 @@
-# Born Ready Shop
+# Better Yet Shop
 
 Little merch store for bands, photographers, whoever. Artists sign up, put their stuff up, and buyers order it. No payment processing.
 

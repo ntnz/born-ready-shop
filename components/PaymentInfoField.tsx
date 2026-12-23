@@ -40,7 +40,7 @@ export default function PaymentInfoField({ value, artistName, sample, postage, p
       </div>
       <div className="mailpreview">
         <div className="mailhead">
-          <b>From:</b> Born Ready Shop
+          <b>From:</b> Better Yet Shop
           <br />
           <b>To:</b> Rex
           <br />

@@ -49,7 +49,7 @@ a:hover {
   text-decoration: none;
 }
 #header h1 img {
-  height: 70px;
+  height: 46px;
   display: block;
 }
 
@@ -57,8 +57,8 @@ a:hover {
    clip-path can't do borders so it's a black star with a slightly smaller yellow one on top */
 .sticker {
   position: absolute;
-  left: calc(100% - 10px);
-  top: -14px;
+  left: calc(100% - 2px);
+  top: -16px;
   width: 58px;
   height: 58px;
   display: flex;
@@ -558,14 +558,16 @@ button:active {
     padding: 8px;
   }
   #header h1 img {
-    height: 52px;
+    height: auto;
+    width: calc(100vw - 70px); /* leave room for the sticker */
+    max-width: 300px;
   }
   .sticker {
     width: 46px;
     height: 46px;
     font-size: 10px;
-    top: -10px;
-    left: calc(100% - 8px);
+    top: -12px;
+    left: calc(100% - 2px);
   }
   #header {
     flex-wrap: wrap;
