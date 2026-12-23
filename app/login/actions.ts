@@ -11,13 +11,7 @@ import { startAdminSession, adminEmails } from "@/lib/admin";
 import { sendMail } from "@/lib/mail";
 import { tooMany, hit, clientIp } from "@/lib/ratelimit";
 import { freeCode } from "@/lib/codes";
-
-function slugify(s: string) {
-  return s
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
+import { freeSlug } from "@/lib/slugs";
 
 export async function signup(form: FormData) {
   const name = String(form.get("name") || "").trim();
@@ -39,11 +33,7 @@ export async function signup(form: FormData) {
     fail("That email already has an account.");
   }
 
-  // make sure the slug is free, tack a number on if not
-  let slug = slugify(name) || "artist";
-  for (let n = 2; db.select().from(artists).where(eq(artists.slug, slug)).get(); n++) {
-    slug = slugify(name) + "-" + n;
-  }
+  const slug = freeSlug(name);
 
   const artist = db
     .insert(artists)

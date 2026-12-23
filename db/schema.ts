@@ -38,6 +38,14 @@ export const sessions = sqliteTable("sessions", {
 });
 
 // "forgot password" links. we only keep a hash of the token, the real one is in the email
+// page addresses an artist used to have before changing their name, so old links still work
+export const oldSlugs = sqliteTable("old_slugs", {
+  slug: text("slug").primaryKey(),
+  artistId: integer("artist_id")
+    .notNull()
+    .references(() => artists.id),
+});
+
 export const passwordResets = sqliteTable("password_resets", {
   tokenHash: text("token_hash").primaryKey(),
   artistId: integer("artist_id")

@@ -4,7 +4,8 @@ import { redirect } from "next/navigation";
 import bcrypt from "bcryptjs";
 import { revalidatePath } from "next/cache";
 import { and, eq, inArray, notInArray, sql } from "drizzle-orm";
-import { db, artists, admins, products, variants, photos, orders, orderItems } from "@/db";
+import { db, artists, admins, products, variants, photos, orders, orderItems, oldSlugs } from "@/db";
+import { freeSlug, slugify } from "@/lib/slugs";
 import { requireArtist, endSession, endOtherSessions } from "@/lib/auth";
 import { deleteArtist } from "@/lib/artists";
 import { toCents, money } from "@/lib/money";
@@ -53,9 +54,20 @@ export async function saveProfile(form: FormData) {
     logo = uploaded || "";
   }
 
+  // new name, new page address. the old one goes in old_slugs so links people
+  // already shared still get here
+  const name = String(form.get("name") || "").trim() || artist.name;
+  let slug = artist.slug;
+  if (name !== artist.name && slugify(name) !== artist.slug) slug = freeSlug(name, artist.id);
+  if (slug !== artist.slug) {
+    db.delete(oldSlugs).where(eq(oldSlugs.slug, slug)).run(); // going back to an old one
+    db.insert(oldSlugs).values({ slug: artist.slug, artistId: artist.id }).onConflictDoNothing().run();
+  }
+
   db.update(artists)
     .set({
-      name: String(form.get("name") || artist.name).trim(),
+      name,
+      slug,
       code,
       bio: String(form.get("bio") || ""),
       instagram,

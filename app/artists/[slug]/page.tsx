@@ -1,6 +1,6 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { and, desc, eq } from "drizzle-orm";
-import { db, artists, products } from "@/db";
+import { db, artists, products, oldSlugs } from "@/db";
 import { coverPhotos } from "@/lib/products";
 import { stockTotals, priceRanges } from "@/lib/variants";
 import ItemRow from "@/components/ItemRow";
@@ -9,7 +9,17 @@ import { currentArtist } from "@/lib/auth";
 export default async function ArtistPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const artist = db.select().from(artists).where(eq(artists.slug, slug)).get();
-  if (!artist) notFound();
+  if (!artist) {
+    // they've changed their name since, send people to the new address
+    const old = db
+      .select({ slug: artists.slug })
+      .from(oldSlugs)
+      .innerJoin(artists, eq(oldSlugs.artistId, artists.id))
+      .where(eq(oldSlugs.slug, slug))
+      .get();
+    if (old) permanentRedirect(`/artists/${old.slug}`);
+    notFound();
+  }
   const me = await currentArtist();
   if (!artist.approved && me?.id !== artist.id) notFound();
 
