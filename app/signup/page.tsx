@@ -18,9 +18,10 @@ export default async function Signup({ searchParams }: { searchParams: Promise<{
         <table className="form">
           <tbody>
             <tr>
-              <td className="label">Name:</td>
+              <td className="label">Band / artist name:</td>
               <td>
                 <input type="text" name="name" size={30} required />
+                <div className="small">This is what shows in the shop, not your own name.</div>
               </td>
             </tr>
             <tr>

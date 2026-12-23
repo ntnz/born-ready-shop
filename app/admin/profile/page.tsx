@@ -42,7 +42,7 @@ export default async function Profile({
         <table className="form">
           <tbody>
             <tr>
-              <td className="label">Name:</td>
+              <td className="label">Band / artist name:</td>
               <td>
                 <input type="text" name="name" defaultValue={artist.name} size={40} />
               </td>
