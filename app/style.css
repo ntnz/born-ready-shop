@@ -513,6 +513,24 @@ button {
 
 /* ---- phones ---- */
 /* the old sites never had this but people need to be able to buy stuff on their phone */
+/* the page is 770px wide like the old days, which is tiny on modern screens.
+   blow the whole thing up on bigger ones, same as ctrl + in the browser */
+@media (min-width: 1000px) {
+  html {
+    zoom: 1.25;
+  }
+}
+@media (min-width: 1400px) {
+  html {
+    zoom: 1.5;
+  }
+}
+@media (min-width: 1900px) {
+  html {
+    zoom: 1.75;
+  }
+}
+
 @media (max-width: 700px) {
   body {
     font-size: 14px;
