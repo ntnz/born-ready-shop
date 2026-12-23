@@ -8,7 +8,8 @@ After=forum-tunnel.service
 ContainerName=shop
 Pod=forum.pod
 Image=shop.build
-Volume=/srv/shop/data:/data:Z
+# on the forum's disk, which already has space + disk checks
+Volume=/srv/forum/shop:/data:Z
 EnvironmentFile=%h/shop/shop.env
 Environment=HOSTNAME=127.0.0.1
 
