@@ -4,6 +4,7 @@ import { and, asc, eq, notInArray, sql } from "drizzle-orm";
 import { db, artists, orders } from "@/db";
 import { currentArtist } from "@/lib/auth";
 import { currentAdmin } from "@/lib/admin";
+import Feed from "@/components/Feed";
 import { cartRows } from "@/lib/cart";
 import { money, salePrice } from "@/lib/money";
 
@@ -43,8 +44,6 @@ export default async function Layout({ children }: { children: React.ReactNode }
     .orderBy(asc(artists.name))
     .all();
   const shouts = allArtists.filter((b) => b.shout);
-  // slower the more there is to read, about 6 characters a second
-  const scrollSecs = Math.max(20, shouts.reduce((n, b) => n + b.name.length + b.shout.length, 0) / 6);
 
   return (
     <html lang="en">
@@ -60,14 +59,10 @@ export default async function Layout({ children }: { children: React.ReactNode }
           </div>
           {shouts.length > 0 && (
             <div className="marquee">
-              <span className="track" style={{ animationDuration: scrollSecs + "s" }}>
-                {shouts.map((b, i) => (
-                  <span key={b.slug}>
-                    {i > 0 && <i>&#9733;</i>}
-                    <Link href={`/artists/${b.slug}`}>{b.name}</Link>: {b.shout}
-                  </span>
-                ))}
+              <span className="mlabel">
+                <img src="/megaphone.svg" alt="Feed" title="What the artists are saying" />
               </span>
+              <Feed shouts={shouts} />
             </div>
           )}
           <div id="nav">

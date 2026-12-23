@@ -134,7 +134,8 @@ a:hover {
 /* scrolling messages from the artists. css instead of <marquee> but same idea */
 .marquee {
   margin-top: 4px;
-  overflow: hidden;
+  display: flex;
+  align-items: stretch;
   white-space: nowrap;
   border: 1px solid #000;
   background: #000;
@@ -144,10 +145,45 @@ a:hover {
   font-weight: bold;
   padding: 3px 0;
 }
+/* yellow arrow tab on the left with the megaphone, like the SHOP sticker */
+.marquee .mlabel {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: -3px 0; /* fill the bar's padding top and bottom */
+  padding: 0 22px 0 6px;
+  margin-right: -16px; /* the point sits over the scrolling text so it peeks out above and below */
+  position: relative;
+  z-index: 1;
+  background: #ffd400;
+  color: #000;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-weight: normal;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%);
+}
+.marquee .mlabel img {
+  width: 22px;
+  height: 18px;
+  display: block;
+}
+.marquee .scroller {
+  flex: 1;
+  overflow: hidden;
+}
+/* not enough to fill the bar: start off the right edge and go all the way across */
 .marquee .track {
   display: inline-block;
   padding-left: 100%;
   animation: scroll linear infinite;
+}
+/* enough to fill it: two copies back to back, slide one copy's width, loops with no gap */
+.marquee .track.loop {
+  padding-left: 0;
+  animation-name: loop;
 }
 .marquee:hover .track {
   animation-play-state: paused;
@@ -169,10 +205,18 @@ a:hover {
     transform: translateX(-100%);
   }
 }
+@keyframes loop {
+  to {
+    transform: translateX(-50%); /* exactly one copy, so it lands where it started */
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .marquee .track {
     animation: none;
-    padding-left: 6px;
+    padding-left: 10px !important; /* clear of the tab's point */
+  }
+  .marquee .dup {
+    display: none;
   }
 }
 

@@ -48,12 +48,12 @@ export default async function Profile({
               </td>
             </tr>
             <tr>
-              <td className="label">Shout out:</td>
+              <td className="label">Scrolling message:</td>
               <td>
                 <input type="text" name="shout" defaultValue={artist.shout} size={50} maxLength={140} />
                 <div className="small">
-                  Some text that scrolls across the top of the website for everyone. Each artist gets to put one in. You
-                  can leave it blank if you want.
+                  Some text that scrolls across the top of the website for everyone, with your name in front. Each
+                  artist gets to put one in. You can leave it blank if you want.
                 </div>
               </td>
             </tr>
