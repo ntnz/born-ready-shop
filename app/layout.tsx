@@ -71,7 +71,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
                 </>
               ) : (
                 <>
-                  <Link href="/login">artist login</Link> | <Link href="/signup">sign up</Link>
+                  <Link href="/login">artist login</Link> | <Link href="/signup">artist sign up</Link>
                 </>
               )}
             </span>

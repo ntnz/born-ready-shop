@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { and, eq, inArray, sql } from "drizzle-orm";
-import { db, artists, products, variants, photos, orders, orderItems } from "@/db";
+import { db, artists, products, variants, photos, orders, orderItems, sessions } from "@/db";
 import { requireArtist, requireAdmin } from "@/lib/auth";
 import { toCents, money } from "@/lib/money";
 import { saveImage, deleteImage } from "@/lib/uploads";
@@ -326,4 +326,35 @@ export async function setApproved(form: FormData) {
   }
   revalidatePath("/", "layout");
   redirect("/admin/artists");
+}
+
+// admin: turn down a signup - deletes the account and anything they added.
+// only for people who haven't been approved and have no orders
+export async function rejectArtist(form: FormData) {
+  await requireAdmin();
+  const id = Number(form.get("id"));
+  const a = db.select().from(artists).where(eq(artists.id, id)).get();
+  if (!a || a.approved) redirect("/admin/artists");
+  if (db.select().from(orders).where(eq(orders.artistId, id)).get()) redirect("/admin/artists");
+
+  const ids = db
+    .select({ id: products.id })
+    .from(products)
+    .where(eq(products.artistId, id))
+    .all()
+    .map((p) => p.id);
+  const pics = ids.length ? db.select().from(photos).where(inArray(photos.productId, ids)).all() : [];
+  for (const ph of pics) await deleteImage(ph.filename);
+  if (a.logo) await deleteImage(a.logo);
+
+  db.transaction((tx) => {
+    if (ids.length) {
+      tx.delete(photos).where(inArray(photos.productId, ids)).run();
+      tx.delete(variants).where(inArray(variants.productId, ids)).run();
+      tx.delete(products).where(eq(products.artistId, id)).run();
+    }
+    tx.delete(sessions).where(eq(sessions.artistId, id)).run();
+    tx.delete(artists).where(eq(artists.id, id)).run();
+  });
+  redirect("/admin/artists?removed=" + encodeURIComponent(a.name));
 }
