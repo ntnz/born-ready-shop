@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { eq } from "drizzle-orm";
+import { and, eq, ne } from "drizzle-orm";
 import crypto from "crypto";
 import { db, artists, sessions } from "@/db";
 
@@ -51,4 +51,12 @@ export async function requireArtist() {
   const artist = await currentArtist();
   if (!artist) redirect("/login");
   return artist;
+}
+
+// after a password change - keep this login, kill the rest
+export async function endOtherSessions(artistId: number) {
+  const id = (await cookies()).get(COOKIE)?.value || "";
+  db.delete(sessions)
+    .where(and(eq(sessions.artistId, artistId), ne(sessions.id, id)))
+    .run();
 }

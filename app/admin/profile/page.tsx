@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requireArtist } from "@/lib/auth";
-import { saveProfile, deleteAccount } from "../actions";
+import { saveProfile, deleteAccount, updateLogin } from "../actions";
 import { productCode } from "@/lib/codes";
 import { asc, eq } from "drizzle-orm";
 import { db, products } from "@/db";
@@ -10,10 +10,17 @@ import PaymentInfoField from "@/components/PaymentInfoField";
 export default async function Profile({
   searchParams,
 }: {
-  searchParams: Promise<{ saved?: string; welcome?: string; err?: string; delerr?: string }>;
+  searchParams: Promise<{
+    saved?: string;
+    welcome?: string;
+    err?: string;
+    delerr?: string;
+    login?: string;
+    loginerr?: string;
+  }>;
 }) {
   const artist = await requireArtist();
-  const { saved, welcome, err, delerr } = await searchParams;
+  const { saved, welcome, err, delerr, login, loginerr } = await searchParams;
 
   // one of their own items for the email preview, or a made up one if they haven't got any yet
   const first = db.select().from(products).where(eq(products.artistId, artist.id)).orderBy(asc(products.id)).get();
@@ -169,6 +176,41 @@ export default async function Profile({
       <p className="small">
         Your page: <Link href={`/artists/${artist.slug}`}>/artists/{artist.slug}</Link>
       </p>
+
+      <h3 id="login">Login details</h3>
+      {login && <div className="ok">Login details saved.</div>}
+      {loginerr && <div className="err">{loginerr}</div>}
+      <form action={updateLogin}>
+        <table className="form">
+          <tbody>
+            <tr>
+              <td className="label">Email:</td>
+              <td>
+                <input type="email" name="email" defaultValue={artist.email} size={40} required />
+              </td>
+            </tr>
+            <tr>
+              <td className="label">New password:</td>
+              <td>
+                <input type="password" name="password" size={30} minLength={8} autoComplete="new-password" />
+                <span className="small"> (leave blank to keep it)</span>
+              </td>
+            </tr>
+            <tr>
+              <td className="label">Current password:</td>
+              <td>
+                <input type="password" name="current" size={30} required autoComplete="current-password" />
+              </td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>
+                <input type="submit" value="Save login details" />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </form>
 
       <h3>Delete your account</h3>
       {delerr && <div className="err">{delerr}</div>}

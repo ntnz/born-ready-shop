@@ -11,7 +11,9 @@ type Props = {
 
 // the add to cart form on the item page. qty box can't go over the stock of whatever's picked
 export default function AddToCart({ label, vars }: Props) {
-  const single = vars.length === 1;
+  // no options at all (one blank variant) = nothing to pick. anything else gets the dropdown,
+  // even if there's only one size, so people can see what they're getting
+  const single = vars.length === 1 && !vars[0].label;
   const [picked, setPicked] = useState(single ? vars[0].id : 0);
   const [qty, setQty] = useState("1");
   const max = vars.find((v) => v.id === picked)?.stock;

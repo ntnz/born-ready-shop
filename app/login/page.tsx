@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { login } from "./actions";
 
-export default async function Login({ searchParams }: { searchParams: Promise<{ err?: string }> }) {
-  const { err } = await searchParams;
+export default async function Login({ searchParams }: { searchParams: Promise<{ err?: string; reset?: string }> }) {
+  const { err, reset } = await searchParams;
 
   return (
     <>
       <h2>Artist login</h2>
+      {reset && <div className="ok">Password changed. Log in with your new one.</div>}
       {err === "slow" && <div className="err">Too many tries. Have a break and try again in 15 minutes.</div>}
       {err && err !== "slow" && <div className="err">Wrong email or password.</div>}
 
@@ -35,7 +36,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
         </table>
       </form>
       <p className="small">
-        No account? <Link href="/signup">Sign up</Link>.
+        <Link href="/forgot">Forgot your password?</Link> &middot; No account? <Link href="/signup">Sign up</Link>.
       </p>
     </>
   );

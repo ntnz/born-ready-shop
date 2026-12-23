@@ -1,5 +1,5 @@
 import { eq, inArray } from "drizzle-orm";
-import { db, artists, products, variants, photos, orders, orderItems, sessions } from "@/db";
+import { db, artists, products, variants, photos, orders, orderItems, sessions, passwordResets } from "@/db";
 import { deleteImage } from "@/lib/uploads";
 
 // gets rid of an artist and everything of theirs - items, photos, orders, logins
@@ -35,6 +35,7 @@ export async function deleteArtist(id: number) {
       tx.delete(products).where(eq(products.artistId, id)).run();
     }
     tx.delete(sessions).where(eq(sessions.artistId, id)).run();
+    tx.delete(passwordResets).where(eq(passwordResets.artistId, id)).run();
     tx.delete(artists).where(eq(artists.id, id)).run();
   });
 }

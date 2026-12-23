@@ -1,10 +1,11 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import bcrypt from "bcryptjs";
 import { revalidatePath } from "next/cache";
 import { and, eq, inArray, notInArray, sql } from "drizzle-orm";
-import { db, artists, products, variants, photos, orders, orderItems } from "@/db";
-import { requireArtist, endSession } from "@/lib/auth";
+import { db, artists, admins, products, variants, photos, orders, orderItems } from "@/db";
+import { requireArtist, endSession, endOtherSessions } from "@/lib/auth";
 import { deleteArtist } from "@/lib/artists";
 import { toCents, money } from "@/lib/money";
 import { saveImage, deleteImage } from "@/lib/uploads";
@@ -326,4 +327,45 @@ export async function deleteAccount(form: FormData) {
   await deleteArtist(artist.id);
   revalidatePath("/", "layout");
   redirect("/?deleted=1");
+}
+
+// change login email and/or password. needs their current password to do either
+export async function updateLogin(form: FormData) {
+  const artist = await requireArtist();
+  const fail = (msg: string) => redirect("/admin/profile?loginerr=" + encodeURIComponent(msg) + "#login");
+
+  const email = String(form.get("email") || "")
+    .trim()
+    .toLowerCase();
+  const password = String(form.get("password") || "");
+  const current = String(form.get("current") || "");
+
+  if (!(await bcrypt.compare(current, artist.passwordHash))) fail("Your current password wasn't right.");
+  if (!email.includes("@")) fail("That doesn't look like an email.");
+  if (password && password.length < 8) fail("New password needs to be at least 8 characters.");
+
+  const emailChanged = email !== artist.email;
+  if (emailChanged) {
+    const taken =
+      db.select().from(artists).where(eq(artists.email, email)).get() ||
+      db.select().from(admins).where(eq(admins.email, email)).get();
+    if (taken) fail("That email already has an account.");
+  }
+  if (!emailChanged && !password) fail("Nothing to change.");
+
+  db.update(artists)
+    .set({ email, ...(password ? { passwordHash: await bcrypt.hash(password, 10) } : {}) })
+    .where(eq(artists.id, artist.id))
+    .run();
+  if (password) await endOtherSessions(artist.id);
+
+  // heads up to the old address, in case it wasn't them
+  if (emailChanged) {
+    await sendMail(
+      artist.email,
+      "Your Better Yet Shop login email changed",
+      `Hi ${artist.name},\n\nThe login email for your Better Yet Shop account was just changed to ${email}.\n\nIf that wasn't you, reply to this email and we'll sort it out.\n\nCheers,\nBetter Yet Shop`,
+    );
+  }
+  redirect("/admin/profile?login=1#login");
 }

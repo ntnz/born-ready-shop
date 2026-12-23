@@ -37,6 +37,15 @@ export const sessions = sqliteTable("sessions", {
   expiresAt: integer("expires_at").notNull(),
 });
 
+// "forgot password" links. we only keep a hash of the token, the real one is in the email
+export const passwordResets = sqliteTable("password_resets", {
+  tokenHash: text("token_hash").primaryKey(),
+  artistId: integer("artist_id")
+    .notNull()
+    .references(() => artists.id),
+  expiresAt: integer("expires_at").notNull(),
+});
+
 // people who run the shop - approving artists and whatever else comes up.
 // not artists, they don't sell anything. added with scripts/add-admin.mjs
 export const admins = sqliteTable("admins", {
