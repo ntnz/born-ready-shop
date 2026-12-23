@@ -208,6 +208,7 @@ a:hover {
 }
 #side .sbox {
   border: 1px solid #999;
+  box-shadow: 3px 3px 0 #ccc;
   margin-bottom: 10px;
 }
 #side .sbox b.t {
@@ -280,7 +281,8 @@ h3 {
   width: 90px;
   height: 90px;
   object-fit: cover;
-  border: 1px solid #000;
+  border: 1px solid #999;
+  box-shadow: 3px 3px 0 #ccc;
   display: block;
 }
 .row .info {
@@ -328,8 +330,9 @@ h3 {
 
 .mainpic,
 .thumb {
-  border: 1px solid #000;
-  margin: 0 4px 4px 0;
+  border: 1px solid #999;
+  box-shadow: 3px 3px 0 #ccc;
+  margin: 0 6px 6px 0;
   object-fit: cover;
 }
 .mainpic {
@@ -418,15 +421,29 @@ button {
   font-family: Verdana, Arial, sans-serif;
   font-size: 11px;
   font-weight: bold;
-  background: #eee;
+  background: #fff;
   color: #000;
-  border: 2px outset #ccc;
+  border: 1px solid #999;
+  box-shadow: 2px 2px 0 #ccc;
   padding: 2px 8px;
   cursor: pointer;
+}
+/* pushes in when you click it */
+input[type="submit"]:active,
+button:active {
+  box-shadow: none;
+  transform: translate(2px, 2px);
 }
 
 /* ---- message boxes ---- */
 
+/* same light grey drop shadow as the sidebar boxes and pics */
+.box,
+.err,
+.ok,
+.mailpreview {
+  box-shadow: 3px 3px 0 #ccc;
+}
 .box {
   border: 1px solid #999;
   background: #ffffe8;
@@ -499,7 +516,8 @@ button {
   max-height: 160px;
   display: block;
   margin-bottom: 8px;
-  border: 1px solid #000;
+  border: 1px solid #999;
+  box-shadow: 3px 3px 0 #ccc;
 }
 
 /* a-z on the artists page */
