@@ -190,7 +190,7 @@ a:hover {
   font-weight: normal;
 }
 #nav .right a {
-  margin: 0 0 0 4px;
+  margin: 0; /* just the normal spaces either side of the | */
 }
 
 /* ---- sidebar + content ---- */
