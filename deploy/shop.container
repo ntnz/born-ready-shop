@@ -11,7 +11,8 @@ Image=shop.build
 # on the forum's disk, which already has space + disk checks
 Volume=/srv/forum/shop:/data:Z
 EnvironmentFile=%h/shop/shop.env
-Environment=HOSTNAME=127.0.0.1
+# only reachable from inside the pod (the tunnel)
+Environment=BIND_HOST=127.0.0.1
 
 [Service]
 Restart=always

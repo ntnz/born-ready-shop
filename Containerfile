@@ -24,4 +24,4 @@ COPY --from=build /app/scripts ./scripts
 COPY --from=build /app/next.config.ts ./
 VOLUME /data
 EXPOSE 3000
-CMD ["sh", "-c", "node scripts/migrate.mjs && exec node_modules/.bin/next start -p ${PORT:-3000} -H ${HOSTNAME:-0.0.0.0}"]
+CMD ["sh", "-c", "node scripts/migrate.mjs && exec node_modules/.bin/next start -p ${PORT:-3000} -H ${BIND_HOST:-0.0.0.0}"]
