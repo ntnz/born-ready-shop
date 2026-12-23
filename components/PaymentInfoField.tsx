@@ -35,8 +35,8 @@ export default function PaymentInfoField({ value, artistName, sample, postage, p
     <>
       <textarea name="paymentInfo" value={info} onChange={(e) => setInfo(e.target.value)} style={{ height: 120 }} />
       <div className="small">
-        Whatever works for you - a bank account number, &quot;DM us on insta @yourhandle&quot;, cash at a show...
-        Here&apos;s the email a buyer gets after ordering
+        The payment info buyers are sent when they make an order. Could be your bank account or cash... Here&apos;s the
+        email a buyer gets after ordering
       </div>
       <div className="mailpreview">
         <div className="mailhead">

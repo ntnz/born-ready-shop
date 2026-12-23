@@ -147,8 +147,7 @@ export default async function Profile({
                   />
                 </div>
                 <div className="small">
-                  However suits you - grab it at a show, from your place, message you to organise it, whatever. Buyers
-                  see this if they pick it. You can leave it blank too.
+                  Put some info in explaining how pick up will work. Buyers will be sent this if they pick it.
                 </div>
               </td>
             </tr>
